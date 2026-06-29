@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { font-family: 'Inter', sans-serif; }
+body { background: #0B0F1A; color: #E5E7EB; margin: 0; user-select: none; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0B0F1A; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.glow-neon  { box-shadow: 0 0 20px rgba(0,245,255,0.25); }
+.glow-purple{ box-shadow: 0 0 20px rgba(139,92,246,0.25); }
+.glow-green { box-shadow: 0 0 20px rgba(34,197,94,0.25); }
+.glow-red   { box-shadow: 0 0 20px rgba(239,68,68,0.25); }
+
+.neon-border { border: 1px solid rgba(0,245,255,0.3); }
+.purple-border{ border: 1px solid rgba(139,92,246,0.3); }
+
+@keyframes pulse-neon {
+  0%,100% { box-shadow: 0 0 10px rgba(0,245,255,0.3); }
+  50%      { box-shadow: 0 0 30px rgba(0,245,255,0.6); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-pulse-neon { animation: pulse-neon 2s infinite; }
+.animate-float      { animation: float 3s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 8s linear infinite; }
+
+.upload-zone {
+  border: 2px dashed rgba(0,245,255,0.3);
+  transition: all 0.3s;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: #00F5FF;
+  background: rgba(0,245,255,0.05);
+  box-shadow: 0 0 30px rgba(0,245,255,0.15);
+}
+
+.nav-item {
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover {
+  background: rgba(0,245,255,0.06);
+  border-left-color: rgba(0,245,255,0.4);
+  color: #00F5FF;
+}
+.nav-item.active {
+  background: rgba(0,245,255,0.1);
+  border-left-color: #00F5FF;
+  color: #00F5FF;
+}
+
+.tab-btn { transition: all 0.2s; }
+.tab-btn.active {
+  background: linear-gradient(135deg, #00F5FF22, #8B5CF622);
+  border-color: #00F5FF;
+  color: #00F5FF;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00F5FF, #8B5CF6);
+  transition: all 0.3s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,245,255,0.4);
+}
+
+.result-card { transition: all 0.4s; }
